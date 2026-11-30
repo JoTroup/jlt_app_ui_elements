@@ -129,10 +129,10 @@ class AppUiElements {
             child: Container(
               constraints: getAppWidthConstraints(),
               decoration: BoxDecoration(
-                borderRadius: AppTheme().getAppRadius() * 2,
+                borderRadius: calculatedBorderRadius,
               ),
               child: ClipRRect(
-                borderRadius: AppTheme().getAppRadius() * 2,
+                borderRadius: calculatedBorderRadius,
                 child: ColorFiltered(
                   colorFilter: ColorFilter.mode(AppTheme().getPrimaryColour(), BlendMode.srcATop),
                   child: RotatedBox(
