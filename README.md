@@ -71,7 +71,17 @@ Horizontal primary actions scroll when they exceed the available width.
 
 ## Example
 
-See the `/example` folder for a complete usage example.
+Run the interactive example from the repository root with:
+
+```shell
+cd example
+flutter pub get
+flutter run -d chrome
+```
+
+The example includes vertical and horizontal navigation, compact navigation,
+glass containers, settings widgets, and the package dialog helpers. It can also
+be launched on another Flutter-supported device with `flutter run`.
 
 ## Additional information
 

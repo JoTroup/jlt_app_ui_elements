@@ -252,47 +252,63 @@ class AppUiElements {
               ),
             ),
 
-          InkWell(
-            onTap: () => onTap(),
-            onHover: (value) {
-              if (value) {
-                hoverAnimationController.forward().then((value) => hoverAnimationController.reset());
-              }
-            },
-            child: Row(
-              children: [
-                Padding(
-                  padding: EdgeInsets.only(left: AppTheme().getAppPadding().left, right: AppTheme().getAppPadding().right, top: AppTheme().getAppPadding().top / 2, bottom: AppTheme().getAppPadding().bottom / 2),
-                  child: Wrap(
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    alignment: WrapAlignment.center,
-                    children: [
-                      Lottie.asset(
-                        lottieString,
-                        width: widthOverride ?? 32,
-                        height: heightOverride ?? 32,
-                        controller: hoverAnimationController,
-                        onLoaded: (p0) {
-                          setState(() {
-                            hoverAnimationController.duration = p0.duration;
-                          });
-                        },
-                      ),
-                      if (expandedMenuTitle) Container(width: 10),
-                      AnimatedSize(
-                        duration: Duration(milliseconds: 200),
-                        curve: Curves.fastEaseInToSlowEaseOut,
-                        child: Container(
-                          constraints: BoxConstraints(minWidth: expandedMenuTitle ? 125 : 0, maxWidth: expandedMenuTitle ? 150 : 0),
-                          width: expandedMenuTitle ? null : 0,
-                          height: expandedMenuTitle ? null : 0,
-                          child: ClipRect(child: Text(expandedMenuTitle ? menuNameString : "")),
+          Material(
+            borderRadius: AppTheme().getAppRadius(),
+            color: direction == Axis.horizontal ? (selectedHighlightRightIndex == AppTheme().currentViewIndex ? AppTheme().getPrimaryColour().withAlpha(50) : Colors.transparent) : Colors.transparent,
+            child: InkWell(
+              onTap: () => onTap(),
+              borderRadius: AppTheme().getAppRadius(),
+              onHover: (value) {
+                if (value) {
+                  hoverAnimationController.forward().then((value) => hoverAnimationController.reset());
+                }
+              },
+              child: Row(
+                children: [
+                  Builder(
+                    builder: (context) {
+                      EdgeInsets padding = EdgeInsets.only(left: AppTheme().getAppPadding().left, right: AppTheme().getAppPadding().right, top: AppTheme().getAppPadding().top / 2, bottom: AppTheme().getAppPadding().bottom / 2);
+                      if(direction == Axis.horizontal) {
+                        padding = AppTheme().getAppPadding()/2;
+                      }
+                      return Padding(
+                        padding: padding,
+                        child: Wrap(
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          alignment: WrapAlignment.center,
+                          children: [
+                            ColorFiltered(
+                              colorFilter: ColorFilter.mode(AppTheme().getPrimaryColour().darken(25), BlendMode.srcIn),
+                              child: Lottie.asset(
+                                lottieString,
+                                width: widthOverride ?? 32,
+                                height: heightOverride ?? 32,
+                                controller: hoverAnimationController,
+                                onLoaded: (p0) {
+                                  setState(() {
+                                    hoverAnimationController.duration = p0.duration;
+                                  });
+                                },
+                              ),
+                            ),
+                            if (expandedMenuTitle) Container(width: 10),
+                            AnimatedSize(
+                              duration: Duration(milliseconds: 200),
+                              curve: Curves.fastEaseInToSlowEaseOut,
+                              child: Container(
+                                constraints: BoxConstraints(minWidth: expandedMenuTitle ? 125 : 0, maxWidth: expandedMenuTitle ? 150 : 0),
+                                width: expandedMenuTitle ? null : 0,
+                                height: expandedMenuTitle ? null : 0,
+                                child: ClipRect(child: Text(expandedMenuTitle ? menuNameString : "")),
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
-                    ],
+                      );
+                    }
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ],
