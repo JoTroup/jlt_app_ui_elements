@@ -278,7 +278,7 @@ class AppUiElements {
                           alignment: WrapAlignment.center,
                           children: [
                             ColorFiltered(
-                              colorFilter: ColorFilter.mode(AppTheme().getPrimaryColour().darken(25), BlendMode.srcIn),
+                              colorFilter: ColorFilter.mode(AppTheme().getPrimaryColour().darken(40), BlendMode.srcIn),
                               child: Lottie.asset(
                                 lottieString,
                                 width: widthOverride ?? 32,
