@@ -101,7 +101,7 @@ class AppUiElements {
         borderRadius: calculatedBorderRadius,
         onTap: onTap != null ? () => onTap(null) : null,
         splashColor: glassColor?.withAlpha(100),
-        focusColor: glassColor?.withAlpha(100),
+        focusColor: glassColor != null ? glassColor.withAlpha(100) : AppTheme().getPrimaryColour().withAlpha(100),
         highlightColor: glassColor?.withAlpha(100),
         child: Container(
           decoration: BoxDecoration(
