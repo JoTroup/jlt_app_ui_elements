@@ -103,6 +103,7 @@ class AppUiElements {
         splashColor: glassColor?.withAlpha(100),
         focusColor: glassColor != null ? glassColor.withAlpha(100) : AppTheme().getPrimaryColour().withAlpha(100),
         highlightColor: glassColor?.withAlpha(100),
+        hoverColor: glassColor != null ? glassColor.withAlpha(50) : AppTheme().getPrimaryColour().withAlpha(50),
         child: Container(
           decoration: BoxDecoration(
             borderRadius: calculatedBorderRadius,

@@ -214,6 +214,7 @@ class _OverviewPage extends StatelessWidget {
           child: appUi.glassContainer(
             withBubbleBackground: true,
             padding: const EdgeInsets.all(24),
+            onTap: (dynamic _) {},
             child: const Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
